@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock JS</title>
+    <link href="clock.css" rel="stylesheet">
+</head>
+<body>
+    <div id="singleNum">
+        <div id="row1" class="pixRow">
+            <div id="a1" class="pix isa"></div>
+            <div id="a2" class="pix isa"></div>
+            <div id="a3" class="pix isa"></div>
+            <div id="a4" class="pix isa"></div>
+            <div id="a5" class="pix isa"></div>
+        </div>
+
+        <div id="row2" class="pixRow">
+            <div id="b2" class="pix isa"></div>
+            <div id="b4" class="pix isa"></div>
+            <div id="b6" class="pix isa"></div>
+            <div id="b8" class="pix isa"></div>
+            <div id="b10" class="pix isa"></div>
+        </div>
+
+        <div id="row3" class="pixRow">
+            <div id="c3" class="pix isa"></div>
+            <div id="c6" class="pix isa"></div>
+            <div id="c9" class="pix isa"></div>
+            <div id="c12" class="pix isa"></div>
+            <div id="c15" class="pix isa"></div>
+        </div>
+
+        <div id="row4" class="pixRow">
+            <div id="d4" class="pix isa"></div>
+            <div id="d8" class="pix isa"></div>
+            <div id="d12" class="pix isa"></div>
+            <div id="d16" class="pix isa"></div>
+            <div id="d20" class="pix isa"></div>
+        </div>
+
+        <div id="row5" class="pixRow">
+            <div id="e5" class="pix isa"></div>
+            <div id="e10" class="pix isa"></div>
+            <div id="e15" class="pix isa"></div>
+            <div id="e20" class="pix isa"></div>
+            <div id="e25" class="pix isa"></div>
+        </div>
+
+        <div id="row6" class="pixRow">
+            <div id="f6" class="pix isa"></div>
+            <div id="f12" class="pix isa"></div>
+            <div id="f18" class="pix isa"></div>
+            <div id="f24" class="pix isa"></div>
+            <div id="f30" class="pix isa"></div>
+        </div>
+
+        <div id="row7" class="pixRow">
+            <div id="g7" class="pix isa"></div>
+            <div id="g14" class="pix isa"></div>
+            <div id="g21" class="pix isa"></div>
+            <div id="g28" class="pix isa"></div>
+          <div id="g35" class="pix isa"></div>
+        </div>
+    </div>
+
+
+    <button id="start">Single Countdown</button>
+
+
+    <div id="twoNums">
+       <div id="tens">
+    <div id="row1" class="pixRow">
+        <div id="a1" class="pix sampuan"></div>
+        <div id="a2" class="pix sampuan"></div>
+        <div id="a3" class="pix sampuan"></div>
+        <div id="a4" class="pix sampuan"></div>
+        <div id="a5" class="pix sampuan"></div>
+    </div>
+
+    <div id="row2" class="pixRow">
+        <div id="b2" class="pix sampuan"></div>
+        <div id="b4" class="pix sampuan"></div>
+        <div id="b6" class="pix sampuan"></div>
+        <div id="b8" class="pix sampuan"></div>
+        <div id="b10" class="pix sampuan"></div>
+    </div>
+
+    <div id="row3" class="pixRow">
+        <div id="c3" class="pix sampuan"></div>
+        <div id="c6" class="pix sampuan"></div>
+        <div id="c9" class="pix sampuan"></div>
+        <div id="c12" class="pix sampuan"></div>
+        <div id="c15" class="pix sampuan"></div>
+    </div>
+
+    <div id="row4" class="pixRow">
+        <div id="d4" class="pix sampuan"></div>
+        <div id="d8" class="pix sampuan"></div>
+        <div id="d12" class="pix sampuan"></div>
+        <div id="d16" class="pix sampuan"></div>
+        <div id="d20" class="pix sampuan"></div>
+    </div>
+
+    <div id="row5" class="pixRow">
+        <div id="e5" class="pix sampuan"></div>
+        <div id="e10" class="pix sampuan"></div>
+        <div id="e15" class="pix sampuan"></div>
+        <div id="e20" class="pix sampuan"></div>
+        <div id="e25" class="pix sampuan"></div>
+    </div>
+
+    <div id="row6" class="pixRow">
+        <div id="f6" class="pix sampuan"></div>
+        <div id="f12" class="pix sampuan"></div>
+        <div id="f18" class="pix sampuan"></div>
+        <div id="f24" class="pix sampuan"></div>
+        <div id="f30" class="pix sampuan"></div>
+    </div>
+
+    <div id="row7" class="pixRow">
+        <div id="g7" class="pix sampuan"></div>
+        <div id="g14" class="pix sampuan"></div>
+        <div id="g21" class="pix sampuan"></div>
+        <div id="g28" class="pix sampuan"></div>
+        <div id="g35" class="pix sampuan"></div>
+    </div>
+</div>
+        <div id="ones">
+        <div id="row1" class="pixRow">
+            <div id="a1" class="pix wans"></div>
+            <div id="a2" class="pix wans"></div>
+            <div id="a3" class="pix wans"></div>
+            <div id="a4" class="pix wans"></div>
+            <div id="a5" class="pix wans"></div>
+        </div>
+
+        <div id="row2" class="pixRow">
+            <div id="b2" class="pix wans"></div>
+            <div id="b4" class="pix wans"></div>
+            <div id="b6" class="pix wans"></div>
+            <div id="b8" class="pix wans"></div>
+            <div id="b10" class="pix wans"></div>
+        </div>
+
+        <div id="row3" class="pixRow">
+            <div id="c3" class="pix wans"></div>
+            <div id="c6" class="pix wans"></div>
+            <div id="c9" class="pix wans"></div>
+            <div id="c12" class="pix wans"></div>
+            <div id="c15" class="pix wans"></div>
+        </div>
+
+        <div id="row4" class="pixRow">
+            <div id="d4" class="pix wans"></div>
+            <div id="d8" class="pix wans"></div>
+            <div id="d12" class="pix wans"></div>
+            <div id="d16" class="pix wans"></div>
+            <div id="d20" class="pix wans"></div>
+        </div>
+
+        <div id="row5" class="pixRow">
+            <div id="e5" class="pix wans"></div>
+            <div id="e10" class="pix wans"></div>
+            <div id="e15" class="pix wans"></div>
+            <div id="e20" class="pix wans"></div>
+            <div id="e25" class="pix wans"></div>
+        </div>
+
+        <div id="row6" class="pixRow">
+            <div id="f6" class="pix wans"></div>
+            <div id="f12" class="pix wans"></div>
+            <div id="f18" class="pix wans"></div>
+            <div id="f24" class="pix wans"></div>
+            <div id="f30" class="pix wans"></div>
+        </div>
+
+        <div id="row7" class="pixRow">
+            <div id="g7" class="pix wans"></div>
+            <div id="g14" class="pix wans"></div>
+            <div id="g21" class="pix wans"></div>
+            <div id="g28" class="pix wans"></div>
+          <div id="g35" class="pix wans"></div>
+        </div>
+        </div>
+    </div>
+
+    <select id="dropDownDouble">
+    <option value="100">100</option>
+    <option value="90">90</option>
+    <option value="80">80</option>
+    <option value="70">70</option>
+    <option value="60">60</option>
+    <option value="50">50</option>
+    <option value="40">40</option>
+    <option value="30">30</option>
+    <option value="20">20</option>
+    <option value="10">10</option>
+    </select>
+    
+    <button id="startDouble">Start</button>
+    <button id="stopButton">Stop</button>
+    
+
+    <div id="clock">
+<div id="hours">
+ <div id="tens">
+    <div id="row1" class="pixRow">
+        <div id="a1" class="pix sampuan"></div>
+        <div id="a2" class="pix sampuan"></div>
+        <div id="a3" class="pix sampuan"></div>
+        <div id="a4" class="pix sampuan"></div>
+        <div id="a5" class="pix sampuan"></div>
+    </div>
+
+    <div id="row2" class="pixRow">
+        <div id="b2" class="pix sampuan"></div>
+        <div id="b4" class="pix sampuan"></div>
+        <div id="b6" class="pix sampuan"></div>
+        <div id="b8" class="pix sampuan"></div>
+        <div id="b10" class="pix sampuan"></div>
+    </div>
+
+    <div id="row3" class="pixRow">
+        <div id="c3" class="pix sampuan"></div>
+        <div id="c6" class="pix sampuan"></div>
+        <div id="c9" class="pix sampuan"></div>
+        <div id="c12" class="pix sampuan"></div>
+        <div id="c15" class="pix sampuan"></div>
+    </div>
+
+    <div id="row4" class="pixRow">
+        <div id="d4" class="pix sampuan"></div>
+        <div id="d8" class="pix sampuan"></div>
+        <div id="d12" class="pix sampuan"></div>
+        <div id="d16" class="pix sampuan"></div>
+        <div id="d20" class="pix sampuan"></div>
+    </div>
+
+    <div id="row5" class="pixRow">
+        <div id="e5" class="pix sampuan"></div>
+        <div id="e10" class="pix sampuan"></div>
+        <div id="e15" class="pix sampuan"></div>
+        <div id="e20" class="pix sampuan"></div>
+        <div id="e25" class="pix sampuan"></div>
+    </div>
+
+    <div id="row6" class="pixRow">
+        <div id="f6" class="pix sampuan"></div>
+        <div id="f12" class="pix sampuan"></div>
+        <div id="f18" class="pix sampuan"></div>
+        <div id="f24" class="pix sampuan"></div>
+        <div id="f30" class="pix sampuan"></div>
+    </div>
+
+    <div id="row7" class="pixRow">
+        <div id="g7" class="pix sampuan"></div>
+        <div id="g14" class="pix sampuan"></div>
+        <div id="g21" class="pix sampuan"></div>
+        <div id="g28" class="pix sampuan"></div>
+        <div id="g35" class="pix sampuan"></div>
+    </div>
+</div>
+        <div id="ones">
+        <div id="row1" class="pixRow">
+            <div id="a1" class="pix wans"></div>
+            <div id="a2" class="pix wans"></div>
+            <div id="a3" class="pix wans"></div>
+            <div id="a4" class="pix wans"></div>
+            <div id="a5" class="pix wans"></div>
+        </div>
+
+        <div id="row2" class="pixRow">
+            <div id="b2" class="pix wans"></div>
+            <div id="b4" class="pix wans"></div>
+            <div id="b6" class="pix wans"></div>
+            <div id="b8" class="pix wans"></div>
+            <div id="b10" class="pix wans"></div>
+        </div>
+
+        <div id="row3" class="pixRow">
+            <div id="c3" class="pix wans"></div>
+            <div id="c6" class="pix wans"></div>
+            <div id="c9" class="pix wans"></div>
+            <div id="c12" class="pix wans"></div>
+            <div id="c15" class="pix wans"></div>
+        </div>
+
+        <div id="row4" class="pixRow">
+            <div id="d4" class="pix wans"></div>
+            <div id="d8" class="pix wans"></div>
+            <div id="d12" class="pix wans"></div>
+            <div id="d16" class="pix wans"></div>
+            <div id="d20" class="pix wans"></div>
+        </div>
+
+        <div id="row5" class="pixRow">
+            <div id="e5" class="pix wans"></div>
+            <div id="e10" class="pix wans"></div>
+            <div id="e15" class="pix wans"></div>
+            <div id="e20" class="pix wans"></div>
+            <div id="e25" class="pix wans"></div>
+        </div>
+
+        <div id="row6" class="pixRow">
+            <div id="f6" class="pix wans"></div>
+            <div id="f12" class="pix wans"></div>
+            <div id="f18" class="pix wans"></div>
+            <div id="f24" class="pix wans"></div>
+            <div id="f30" class="pix wans"></div>
+        </div>
+
+        <div id="row7" class="pixRow">
+            <div id="g7" class="pix wans"></div>
+            <div id="g14" class="pix wans"></div>
+            <div id="g21" class="pix wans"></div>
+            <div id="g28" class="pix wans"></div>
+          <div id="g35" class="pix wans"></div>
+        </div>
+        </div>
+</div>
+<div id="minutes">
+     <div id="tens">
+    <div id="row1" class="pixRow">
+        <div id="a1" class="pix sampuan"></div>
+        <div id="a2" class="pix sampuan"></div>
+        <div id="a3" class="pix sampuan"></div>
+        <div id="a4" class="pix sampuan"></div>
+        <div id="a5" class="pix sampuan"></div>
+    </div>
+
+    <div id="row2" class="pixRow">
+        <div id="b2" class="pix sampuan"></div>
+        <div id="b4" class="pix sampuan"></div>
+        <div id="b6" class="pix sampuan"></div>
+        <div id="b8" class="pix sampuan"></div>
+        <div id="b10" class="pix sampuan"></div>
+    </div>
+
+    <div id="row3" class="pixRow">
+        <div id="c3" class="pix sampuan"></div>
+        <div id="c6" class="pix sampuan"></div>
+        <div id="c9" class="pix sampuan"></div>
+        <div id="c12" class="pix sampuan"></div>
+        <div id="c15" class="pix sampuan"></div>
+    </div>
+
+    <div id="row4" class="pixRow">
+        <div id="d4" class="pix sampuan"></div>
+        <div id="d8" class="pix sampuan"></div>
+        <div id="d12" class="pix sampuan"></div>
+        <div id="d16" class="pix sampuan"></div>
+        <div id="d20" class="pix sampuan"></div>
+    </div>
+
+    <div id="row5" class="pixRow">
+        <div id="e5" class="pix sampuan"></div>
+        <div id="e10" class="pix sampuan"></div>
+        <div id="e15" class="pix sampuan"></div>
+        <div id="e20" class="pix sampuan"></div>
+        <div id="e25" class="pix sampuan"></div>
+    </div>
+
+    <div id="row6" class="pixRow">
+        <div id="f6" class="pix sampuan"></div>
+        <div id="f12" class="pix sampuan"></div>
+        <div id="f18" class="pix sampuan"></div>
+        <div id="f24" class="pix sampuan"></div>
+        <div id="f30" class="pix sampuan"></div>
+    </div>
+
+    <div id="row7" class="pixRow">
+        <div id="g7" class="pix sampuan"></div>
+        <div id="g14" class="pix sampuan"></div>
+        <div id="g21" class="pix sampuan"></div>
+        <div id="g28" class="pix sampuan"></div>
+        <div id="g35" class="pix sampuan"></div>
+    </div>
+</div>
+        <div id="ones">
+        <div id="row1" class="pixRow">
+            <div id="a1" class="pix wans"></div>
+            <div id="a2" class="pix wans"></div>
+            <div id="a3" class="pix wans"></div>
+            <div id="a4" class="pix wans"></div>
+            <div id="a5" class="pix wans"></div>
+        </div>
+
+        <div id="row2" class="pixRow">
+            <div id="b2" class="pix wans"></div>
+            <div id="b4" class="pix wans"></div>
+            <div id="b6" class="pix wans"></div>
+            <div id="b8" class="pix wans"></div>
+            <div id="b10" class="pix wans"></div>
+        </div>
+
+        <div id="row3" class="pixRow">
+            <div id="c3" class="pix wans"></div>
+            <div id="c6" class="pix wans"></div>
+            <div id="c9" class="pix wans"></div>
+            <div id="c12" class="pix wans"></div>
+            <div id="c15" class="pix wans"></div>
+        </div>
+
+        <div id="row4" class="pixRow">
+            <div id="d4" class="pix wans"></div>
+            <div id="d8" class="pix wans"></div>
+            <div id="d12" class="pix wans"></div>
+            <div id="d16" class="pix wans"></div>
+            <div id="d20" class="pix wans"></div>
+        </div>
+
+        <div id="row5" class="pixRow">
+            <div id="e5" class="pix wans"></div>
+            <div id="e10" class="pix wans"></div>
+            <div id="e15" class="pix wans"></div>
+            <div id="e20" class="pix wans"></div>
+            <div id="e25" class="pix wans"></div>
+        </div>
+
+        <div id="row6" class="pixRow">
+            <div id="f6" class="pix wans"></div>
+            <div id="f12" class="pix wans"></div>
+            <div id="f18" class="pix wans"></div>
+            <div id="f24" class="pix wans"></div>
+            <div id="f30" class="pix wans"></div>
+        </div>
+
+        <div id="row7" class="pixRow">
+            <div id="g7" class="pix wans"></div>
+            <div id="g14" class="pix wans"></div>
+            <div id="g21" class="pix wans"></div>
+            <div id="g28" class="pix wans"></div>
+          <div id="g35" class="pix wans"></div>
+        </div>
+        </div>
+</div>
+<div id="seconds">
+     <div id="tens">
+    <div id="row1" class="pixRow">
+        <div id="a1" class="pix sampuan"></div>
+        <div id="a2" class="pix sampuan"></div>
+        <div id="a3" class="pix sampuan"></div>
+        <div id="a4" class="pix sampuan"></div>
+        <div id="a5" class="pix sampuan"></div>
+    </div>
+
+    <div id="row2" class="pixRow">
+        <div id="b2" class="pix sampuan"></div>
+        <div id="b4" class="pix sampuan"></div>
+        <div id="b6" class="pix sampuan"></div>
+        <div id="b8" class="pix sampuan"></div>
+        <div id="b10" class="pix sampuan"></div>
+    </div>
+
+    <div id="row3" class="pixRow">
+        <div id="c3" class="pix sampuan"></div>
+        <div id="c6" class="pix sampuan"></div>
+        <div id="c9" class="pix sampuan"></div>
+        <div id="c12" class="pix sampuan"></div>
+        <div id="c15" class="pix sampuan"></div>
+    </div>
+
+    <div id="row4" class="pixRow">
+        <div id="d4" class="pix sampuan"></div>
+        <div id="d8" class="pix sampuan"></div>
+        <div id="d12" class="pix sampuan"></div>
+        <div id="d16" class="pix sampuan"></div>
+        <div id="d20" class="pix sampuan"></div>
+    </div>
+
+    <div id="row5" class="pixRow">
+        <div id="e5" class="pix sampuan"></div>
+        <div id="e10" class="pix sampuan"></div>
+        <div id="e15" class="pix sampuan"></div>
+        <div id="e20" class="pix sampuan"></div>
+        <div id="e25" class="pix sampuan"></div>
+    </div>
+
+    <div id="row6" class="pixRow">
+        <div id="f6" class="pix sampuan"></div>
+        <div id="f12" class="pix sampuan"></div>
+        <div id="f18" class="pix sampuan"></div>
+        <div id="f24" class="pix sampuan"></div>
+        <div id="f30" class="pix sampuan"></div>
+    </div>
+
+    <div id="row7" class="pixRow">
+        <div id="g7" class="pix sampuan"></div>
+        <div id="g14" class="pix sampuan"></div>
+        <div id="g21" class="pix sampuan"></div>
+        <div id="g28" class="pix sampuan"></div>
+        <div id="g35" class="pix sampuan"></div>
+    </div>
+</div>
+        <div id="ones">
+        <div id="row1" class="pixRow">
+            <div id="a1" class="pix wans"></div>
+            <div id="a2" class="pix wans"></div>
+            <div id="a3" class="pix wans"></div>
+            <div id="a4" class="pix wans"></div>
+            <div id="a5" class="pix wans"></div>
+        </div>
+
+        <div id="row2" class="pixRow">
+            <div id="b2" class="pix wans"></div>
+            <div id="b4" class="pix wans"></div>
+            <div id="b6" class="pix wans"></div>
+            <div id="b8" class="pix wans"></div>
+            <div id="b10" class="pix wans"></div>
+        </div>
+
+        <div id="row3" class="pixRow">
+            <div id="c3" class="pix wans"></div>
+            <div id="c6" class="pix wans"></div>
+            <div id="c9" class="pix wans"></div>
+            <div id="c12" class="pix wans"></div>
+            <div id="c15" class="pix wans"></div>
+        </div>
+
+        <div id="row4" class="pixRow">
+            <div id="d4" class="pix wans"></div>
+            <div id="d8" class="pix wans"></div>
+            <div id="d12" class="pix wans"></div>
+            <div id="d16" class="pix wans"></div>
+            <div id="d20" class="pix wans"></div>
+        </div>
+
+        <div id="row5" class="pixRow">
+            <div id="e5" class="pix wans"></div>
+            <div id="e10" class="pix wans"></div>
+            <div id="e15" class="pix wans"></div>
+            <div id="e20" class="pix wans"></div>
+            <div id="e25" class="pix wans"></div>
+        </div>
+
+        <div id="row6" class="pixRow">
+            <div id="f6" class="pix wans"></div>
+            <div id="f12" class="pix wans"></div>
+            <div id="f18" class="pix wans"></div>
+            <div id="f24" class="pix wans"></div>
+            <div id="f30" class="pix wans"></div>
+        </div>
+
+        <div id="row7" class="pixRow">
+            <div id="g7" class="pix wans"></div>
+            <div id="g14" class="pix wans"></div>
+            <div id="g21" class="pix wans"></div>
+            <div id="g28" class="pix wans"></div>
+          <div id="g35" class="pix wans"></div>
+        </div>
+        </div>
+</div>
+    </div>
+
+</body>
+<script type="module" src="clockLogic.js"></script>
+</html>
