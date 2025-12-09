@@ -1,5 +1,5 @@
 body {
-    background-image: url("/asfalt-dark.png");
+    background-image: url("./asfalt-dark.png");
     background-repeat: repeat;
     display: flex;
     flex-direction: column;
