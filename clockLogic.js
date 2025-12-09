@@ -36,125 +36,176 @@ function AdjustTimeTo(number){
     }
 }
 
-function SingleCountDown(p) {
-    return new Promise(resolve => {
-
-        RollOut(p);
-
-        let time = 9;
-
-
-        const timer = setInterval(() => {
-
-
-            AdjustTimeTo(time);
-
-            if (time < 0) {
-                clearInterval(timer);
-                resolve(true);   // this replaces finished(true)
-                return;
-            }
-
-            time = time - 1;
-
-        }, 1000);
-    });
+async function loadClock() {
+    const res = await fetch("clock.json");
+    const data = await res.json();
+    return data.timeCheck;
 }
 
-document.getElementById("start").addEventListener("click", async function() {
-
-    const result = await SingleCountDown(".isa");
-
-    if (result) {
-        const box = document.getElementById("singleNum");
-
-        box.style.backgroundColor = "red";
-
-        setTimeout(function() {
-            box.style.backgroundColor = "rgb(209, 209, 255)";
-        }, 1000);
+class Clock {
+    constructor(hour, minute, second) {
+        this.hour = hour;
+        this.minute = minute;
+        this.second = second;
     }
-});
+}
 
-// DO A DROPDOWN FOR HOW LONG
-async function DoubleCountDown(howLong) {
 
-    let stopDouble = false;
+async function ClockWork(){
 
-    RollOut('.sampuan');
+//IF you want to use the json
+// const time = await loadClock();
+// const clock = new Clock(time.currentHour, time.currentMinute, time.currentSecond);
 
-    let tenths = 0;
 
-    switch (howLong) {
-        case 100: tenths = 9; AdjustTimeTo(9); break;
-        case 90:  tenths = 8; AdjustTimeTo(8); break;
-        case 80:  tenths = 7; AdjustTimeTo(7); break;
-        case 70:  tenths = 6; AdjustTimeTo(6); break;
-        case 60:  tenths = 5; AdjustTimeTo(5); break;
-        case 50:  tenths = 4; AdjustTimeTo(4); break;
-        case 40:  tenths = 3; AdjustTimeTo(3); break;
-        case 30:  tenths = 2; AdjustTimeTo(2); break;
-        case 20:  tenths = 1; AdjustTimeTo(1); break;
-        case 10:  tenths = 0; AdjustTimeTo(0); break;
+//IF you want to use real time
+const now = new Date();
+const clock = new Clock(
+    String(now.getHours()).padStart(2, "0"),
+    String(now.getMinutes()).padStart(2, "0"),
+    String(now.getSeconds()).padStart(2, "0")
+);
+
+    //For Hours
+    let thours = clock.hour.split("").map(Number);
+
+    //For Minutes
+    let tminutes = clock.minute.split("").map(Number);
+
+    //For Seconds
+    let tseconds = clock.second.split("").map(Number);
+
+    RollOut('.tensHours');
+    // NumberEight();
+    AdjustTimeTo(thours[0]);
+
+    RollOut('.onesHours');
+    // NumberOne();
+    AdjustTimeTo(thours[1]);
+
+
+    RollOut('.tensMinutes');
+    // NumberSeven();
+    AdjustTimeTo(tminutes[0]);
+
+    RollOut('.onesMinutes');
+    // NumberSeven();
+    AdjustTimeTo(tminutes[1]);
+
+
+    RollOut('.tensSeconds');
+    // NumberSix();
+    AdjustTimeTo(tseconds[0]);
+
+    RollOut('.onesSeconds');
+    AdjustTimeTo(tseconds[1]);
+
+   const ticking = setInterval(() =>{
+
+    if(tseconds[1] < 9){
+
+        tseconds[1]++;
+
+    RollOut('.onesSeconds');
+    AdjustTimeTo(tseconds[1]);
+    } else {
+
+    tseconds[1] = 0;
+
+    RollOut('.onesSeconds');
+    AdjustTimeTo(tseconds[1]);
+
+    tseconds[0]++
+
+    RollOut('.tensSeconds');
+    AdjustTimeTo(tseconds[0]);
+
     }
 
-    while (tenths >= 0 && !stopDouble) {
+    if (tseconds[0] === 6){
 
-        await new Promise(resolve => {
-                            document.getElementById('stopButton').addEventListener('click', function(){
-            stopDouble = true;
-        })
+        tseconds[0] = 0;
+        RollOut('.tensSeconds');
+        AdjustTimeTo(tseconds[0]);
 
-            RollOut('.wans');
+        if(tminutes[1] < 9){
+        tminutes[1]++
 
-
-            let time = 9;
-            AdjustTimeTo(time);
-
-            const timer = setInterval(() => {
-
-                
-                            if (stopDouble) {
-                    clearInterval(timer);
-                    resolve();
-                    return;
-                }
-                
-                time--;
-
-                AdjustTimeTo(time);
-
-                
-
-                if (time < 0) {
-
-        tenths--;
-
-        if (tenths >= 0) {
-            RollOut('.sampuan');
-            AdjustTimeTo(tenths);
+        RollOut('.onesMinutes');
+        AdjustTimeTo(tminutes[1]);
         } else {
-            RollOut('.sampuan');
-            ClearAll();
+        tminutes[1] = 0;
+
+        RollOut('.onesMinutes');
+        AdjustTimeTo(tminutes[1]);
+
+        tminutes[0]++
+
+        RollOut('.tensMinutes');
+        AdjustTimeTo(tminutes[0]);
         }
-
-                    clearInterval(timer);
-                    resolve();
-                }
-
-            }, 1000);
-        });
-
     }
+
+    if(tminutes[0] === 6){
+       
+        tseconds[0] = 0;
+        RollOut('.tensSeconds');
+        AdjustTimeTo(tseconds[0]);
+
+        tminutes[0] = 0;
+        RollOut('.tensMinutes');
+        AdjustTimeTo(tminutes[0]);
+
+        if(thours[1] < 9){
+        thours[1]++
+
+        RollOut('.onesHours');
+        AdjustTimeTo(thours[1]);
+
+        } else {
+        thours[1] = 0;
+
+        RollOut('.onesHours');
+        AdjustTimeTo(thours[1]);
+
+        thours[0]++
+
+        RollOut('.tensHours');
+        AdjustTimeTo(thours[0]);
+        } 
+    }
+
+    
+   if(thours[0] > 2 && thours[1] > 4){
+
+    RollOut('.tensHours');
+    thours[0] = 0;
+    AdjustTimeTo(thours[0]);
+
+    RollOut('.onesHours');
+    thours[1] = 0;
+    AdjustTimeTo(thours[1]);
+
+
+    RollOut('.tensMinutes');
+    tminutes[0] = 0;
+    AdjustTimeTo(tminutes[0]);
+
+    RollOut('.onesMinutes');
+    tminutes[1] = 0;
+    AdjustTimeTo(tminutes[1]);
+
+
+    RollOut('.tensSeconds');
+    tseconds[0] = 0;
+    AdjustTimeTo(tseconds[0]);
+
+    RollOut('.onesSeconds');
+    tseconds[1] = 0;
+    AdjustTimeTo(tseconds[1]);
+
+   }
+   }, 1000);
 }
 
-
-document.getElementById("startDouble").addEventListener('click', function() {
-    const value = document.getElementById("dropDownDouble").value;
-    DoubleCountDown(Number(value));
-});
-
-
-
-AllPixies();
-
+ClockWork();
